@@ -8,7 +8,7 @@
 - `assets/main.js`: Sprachumschalter DE/EN
 
 ## Bilder einfügen
-Jede Projektseite zeigt an, wo ein Bild fehlt, inklusive Dateiname, z. B. `images/dbz/hero.png`.
+Jede Projektseite zeigt an, wo ein Bild fehlt, inklusive Dateiname, z. B. `images/zeitmanagement/hero.png`.
 Bild unter genau diesem Namen in den Ordner legen, fertig. Der Platzhalter verschwindet automatisch.
 
 ## Texte ergänzen
