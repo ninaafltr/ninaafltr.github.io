@@ -167,7 +167,7 @@ html[lang="en"] [data-l="de"]{display:none!important}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:24px 0 32px;max-width:var(--read)}
 .stat{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:16px}
 .stat b{display:block;font-size:30px;font-weight:600;letter-spacing:-0.02em}
-.stat span{font-size:14px;color:var(--slate)}
+.stat > span{font-size:14px;color:var(--slate)}
 
 .callout{max-width:var(--read);border-left:3px solid var(--ink);padding:4px 0 4px 18px;margin:8px 0 24px;font-size:20px;line-height:1.45;font-weight:500}
 
