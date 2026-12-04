@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud-Konsole: einen Kubernetes-Cluster anlegen | Nina Floeter</title>
+<meta name="title-de" content="Cloud-Konsole: einen Kubernetes-Cluster anlegen | Nina Floeter">
+<meta name="title-en" content="Cloud console: creating a Kubernetes cluster | Nina Floeter">
+<meta name="description" content="Ein selbst gewähltes Konzeptprojekt: Wie lässt sich das Anlegen eines Kubernetes-Clusters so gestalten, dass erfahrene DevOps-Engineers schnell bleiben und Entwickler:innen, die das nur selten tun, nicht scheitern? Ich vergleiche zwei Lösungsansätze.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html">Nina Floeter</a>
+  <nav class="nav" aria-label="Hauptnavigation">
+    <a class="hide-s" href="../index.html#ueber-mich"><span data-l="de">Über mich</span><span data-l="en">About</span></a>
+    <a href="../index.html#arbeiten"><span data-l="de">Arbeiten</span><span data-l="en">Work</span></a>
+    <a class="hide-s" href="../index.html#kontakt"><span data-l="de">Kontakt</span><span data-l="en">Contact</span></a>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button type="button" data-set="de" aria-pressed="true">DE</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </nav>
+</div></header>
+<main>
+<div class="wrap">
+  <div class="case-head">
+    <a class="back" href="../index.html#arbeiten">← <span data-l="de">Alle Arbeiten</span><span data-l="en">All work</span></a>
+    <p style="margin-top:22px"><span class="pill wip"><span data-l="de">In Arbeit</span><span data-l="en">In progress</span></span></p>
+    <h1 data-l="de">Cloud-Konsole: einen Kubernetes-Cluster anlegen</h1><h1 data-l="en">Cloud console: creating a Kubernetes cluster</h1>
+    <p class="lede" data-l="de">Ein selbst gewähltes Konzeptprojekt: Wie lässt sich das Anlegen eines Kubernetes-Clusters so gestalten, dass erfahrene DevOps-Engineers schnell bleiben und Entwickler:innen, die das nur selten tun, nicht scheitern? Ich vergleiche zwei Lösungsansätze.</p><p class="lede" data-l="en">A self-initiated concept project: how can creating a Kubernetes cluster be designed so experienced DevOps engineers stay fast and developers who rarely do it don’t fail? I compare two approaches.</p>
+    <dl class="meta"><div><dt><span data-l="de">Rolle</span><span data-l="en">Role</span></dt><dd><span data-l="de">Research, Konzept, Design, Test</span><span data-l="en">Research, concept, design, testing</span></dd></div><div><dt><span data-l="de">Kontext</span><span data-l="en">Context</span></dt><dd><span data-l="de">Eigenes Projekt</span><span data-l="en">Personal project</span></dd></div><div><dt><span data-l="de">Zeitraum</span><span data-l="en">Timeline</span></dt><dd><span data-l="de">2026, in Arbeit</span><span data-l="en">2026, in progress</span></dd></div><div><dt><span data-l="de">Tools</span><span data-l="en">Tools</span></dt><dd><span data-l="de">Figma, Prototyping, Usability-Test</span><span data-l="en">Figma, prototyping, usability testing</span></dd></div></dl>
+  </div>
+  <figure class="fig case-hero"><div class="media"><img src="../images/cloud-console/hero.png" alt="Variante A und B nebeneinander" loading="lazy" onerror="this.closest('figure').classList.add('missing')"><div class="ph"><b><span data-l="de">Bild einfügen</span><span data-l="en">Add image</span></b><span data-l="de">Variante A und B nebeneinander</span><span data-l="en">Variant A and B side by side</span><br><code>images/cloud-console/hero.png</code></div></div><figcaption><span data-l="de">Variante A und B nebeneinander</span><span data-l="en">Variant A and B side by side</span></figcaption></figure>
+  <div class="case-body">
+    <ul class="toc" aria-label="Inhalt"><li><a href="#problem"><span data-l="de">Problem</span><span data-l="en">Problem</span></a></li><li><a href="#nutzer"><span data-l="de">Für wen</span><span data-l="en">For whom</span></a></li><li><a href="#hypothesen"><span data-l="de">Hypothesen</span><span data-l="en">Hypotheses</span></a></li><li><a href="#variante-a"><span data-l="de">Variante A: geführter Wizard</span><span data-l="en">Variant A: guided wizard</span></a></li><li><a href="#variante-b"><span data-l="de">Variante B: Konfigurator auf einer Seite</span><span data-l="en">Variant B: single-page configurator</span></a></li><li><a href="#test"><span data-l="de">Test</span><span data-l="en">Testing</span></a></li><li><a href="#empfehlung"><span data-l="de">Empfehlung</span><span data-l="en">Recommendation</span></a></li></ul>
+    <article>
+<section class="chapter" id="problem"><h2 data-l="de">Problem</h2><h2 data-l="en">Problem</h2><p data-l="de">Wer einen Cluster anlegt, trifft viele Entscheidungen, die voneinander abhängen: Region, Version, Node-Pools, Netzwerk. Fehler fallen oft erst nach dem Deployment auf, und was das Ganze kostet, ist beim Konfigurieren schwer abzuschätzen.</p><p data-l="en">Creating a cluster means making many interdependent decisions: region, version, node pools, networking. Mistakes often only show up after deployment, and the cost is hard to estimate while configuring.</p><p class="todo" data-l="de">Ergänzen: Eigene Beobachtungen oder Zitate aus Gesprächen mit Entwickler:innen.</p><p class="todo" data-l="en">To add: your own observations or quotes from conversations with developers.</p></section>
+<section class="chapter" id="nutzer"><h2 data-l="de">Für wen</h2><h2 data-l="en">For whom</h2><ul data-l="de"><li>Erfahrene DevOps-Engineers: wollen schnell konfigurieren, kennen die Begriffe, arbeiten oft lieber mit Code (z. B. Terraform).</li><li>Entwickler:innen, die selten Infrastruktur anlegen: brauchen Orientierung, sinnvolle Standardwerte und verständliche Fehlermeldungen.</li></ul><ul data-l="en"><li>Experienced DevOps engineers: want to configure quickly, know the terms, often prefer working with code (e.g. Terraform).</li><li>Developers who rarely create infrastructure: need guidance, sensible defaults and clear error messages.</li></ul><p class="todo" data-l="de">Ergänzen: 3–5 kurze Interviews führen und Erkenntnisse hier zusammenfassen.</p><p class="todo" data-l="en">To add: run 3–5 short interviews and summarise the findings here.</p></section>
+<section class="chapter" id="hypothesen"><h2 data-l="de">Hypothesen</h2><h2 data-l="en">Hypotheses</h2><ul data-l="de"><li>H1: Eine Live-Kostenvorschau senkt Unsicherheit und Abbrüche.</li><li>H2: Gute Standardwerte beschleunigen Einsteiger:innen, ohne Profis auszubremsen.</li><li>H3: Eine Code-Ansicht der Konfiguration erhöht das Vertrauen erfahrener Nutzer:innen.</li></ul><ul data-l="en"><li>H1: A live cost preview reduces uncertainty and drop-offs.</li><li>H2: Good defaults speed up newcomers without slowing down experts.</li><li>H3: A code view of the configuration increases trust among experienced users.</li></ul></section>
+<section class="chapter" id="variante-a"><h2 data-l="de">Variante A: geführter Wizard</h2><h2 data-l="en">Variant A: guided wizard</h2><p data-l="de">Die Konfiguration ist in Schritte aufgeteilt. Jeder Schritt prüft die Eingaben sofort und erklärt Begriffe dort, wo sie auftauchen.</p><p data-l="en">The configuration is split into steps. Each step validates input right away and explains terms where they appear.</p><figure class="fig "><div class="media"><img src="../images/cloud-console/variant-a.png" alt="Variante A in Figma" loading="lazy" onerror="this.closest('figure').classList.add('missing')"><div class="ph"><b><span data-l="de">Bild einfügen</span><span data-l="en">Add image</span></b><span data-l="de">Variante A in Figma</span><span data-l="en">Variant A in Figma</span><br><code>images/cloud-console/variant-a.png</code></div></div><figcaption><span data-l="de">Variante A in Figma</span><span data-l="en">Variant A in Figma</span></figcaption></figure></section>
+<section class="chapter" id="variante-b"><h2 data-l="de">Variante B: Konfigurator auf einer Seite</h2><h2 data-l="en">Variant B: single-page configurator</h2><p data-l="de">Alle Optionen stehen auf einer Seite in einklappbaren Bereichen. Rechts zeigt eine Zusammenfassung live die Kosten und Warnungen, und die Konfiguration lässt sich als Code anzeigen.</p><p data-l="en">All options are on one page in collapsible sections. A summary on the right shows cost and warnings live, and the configuration can be viewed as code.</p><figure class="fig "><div class="media"><img src="../images/cloud-console/variant-b.png" alt="Variante B in Figma" loading="lazy" onerror="this.closest('figure').classList.add('missing')"><div class="ph"><b><span data-l="de">Bild einfügen</span><span data-l="en">Add image</span></b><span data-l="de">Variante B in Figma</span><span data-l="en">Variant B in Figma</span><br><code>images/cloud-console/variant-b.png</code></div></div><figcaption><span data-l="de">Variante B in Figma</span><span data-l="en">Variant B in Figma</span></figcaption></figure></section>
+<section class="chapter" id="test"><h2 data-l="de">Test</h2><h2 data-l="en">Testing</h2><p data-l="de">Beide Varianten teste ich als klickbare Prototypen mit vier bis fünf Personen aus der Entwicklung. Sie lösen dieselbe Aufgabe in beiden Varianten, laut denkend. Ich messe Zeit, Fehler und Sicherheit im Ergebnis.</p><p data-l="en">I test both variants as clickable prototypes with four to five developers. They complete the same task in both variants while thinking aloud. I measure time, errors and confidence in the result.</p><p class="todo" data-l="de">Ergänzen: Ergebnisse des Tests.</p><p class="todo" data-l="en">To add: test results.</p></section>
+<section class="chapter" id="empfehlung"><h2 data-l="de">Empfehlung</h2><h2 data-l="en">Recommendation</h2><p class="todo" data-l="de">Ergänzen: Welche Variante oder welcher Hybrid, und warum.</p><p class="todo" data-l="en">To add: which variant or hybrid, and why.</p></section>
+    </article>
+  </div>
+  <div class="next"><a href="wheelcity.html"><span><span data-l="de">Nächstes Projekt</span><span data-l="en">Next project</span></span><b><span data-l="de">WheelCity: Barrieren im Stadtraum in VR erleben</span><span data-l="en">WheelCity: experiencing urban barriers in VR</span></b></a></div>
+</div>
+</main>
+<footer class="foot"><div class="wrap">© 2026 Nina Floeter</div></footer>
+<script src="../assets/main.js"></script>
+</body>
+</html>

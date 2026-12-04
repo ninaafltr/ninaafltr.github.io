@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Betrieb eines LLM-Dienstes nach ITIL | Nina Floeter</title>
+<meta name="title-de" content="Betrieb eines LLM-Dienstes nach ITIL | Nina Floeter">
+<meta name="title-en" content="Operating an LLM service with ITIL | Nina Floeter">
+<meta name="description" content="Gruppenarbeit zu viert: Wie betreibt man einen Large-Language-Model-Dienst zuverlässig, sicher und DSGVO-konform? Grundlage war ITIL V3.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html">Nina Floeter</a>
+  <nav class="nav" aria-label="Hauptnavigation">
+    <a class="hide-s" href="../index.html#ueber-mich"><span data-l="de">Über mich</span><span data-l="en">About</span></a>
+    <a href="../index.html#arbeiten"><span data-l="de">Arbeiten</span><span data-l="en">Work</span></a>
+    <a class="hide-s" href="../index.html#kontakt"><span data-l="de">Kontakt</span><span data-l="en">Contact</span></a>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button type="button" data-set="de" aria-pressed="true">DE</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </nav>
+</div></header>
+<main>
+<div class="wrap">
+  <div class="case-head">
+    <a class="back" href="../index.html#arbeiten">← <span data-l="de">Alle Arbeiten</span><span data-l="en">All work</span></a>
+    
+    <h1 data-l="de">Betrieb eines LLM-Dienstes nach ITIL</h1><h1 data-l="en">Operating an LLM service with ITIL</h1>
+    <p class="lede" data-l="de">Gruppenarbeit zu viert: Wie betreibt man einen Large-Language-Model-Dienst zuverlässig, sicher und DSGVO-konform? Grundlage war ITIL V3.</p><p class="lede" data-l="en">Group project with four people: how do you run a large language model service reliably, securely and in line with GDPR? The basis was ITIL V3.</p>
+    <dl class="meta"><div><dt><span data-l="de">Rolle</span><span data-l="en">Role</span></dt><dd><span data-l="de">Service Design, Deployment und Betrieb</span><span data-l="en">Service design, deployment and operations</span></dd></div><div><dt><span data-l="de">Kontext</span><span data-l="en">Context</span></dt><dd><span data-l="de">Gruppenarbeit zu viert, M.Sc.</span><span data-l="en">Group project of four, M.Sc.</span></dd></div><div><dt><span data-l="de">Tools</span><span data-l="en">Tools</span></dt><dd><span data-l="de">Open WebUI, Docker, Ollama, Prometheus, Grafana</span><span data-l="en">Open WebUI, Docker, Ollama, Prometheus, Grafana</span></dd></div><div><dt><span data-l="de">Themen</span><span data-l="en">Topics</span></dt><dd><span data-l="de">ITIL V3, KPIs, RAG, DSGVO</span><span data-l="en">ITIL V3, KPIs, RAG, GDPR</span></dd></div></dl>
+  </div>
+  <figure class="fig case-hero"><div class="media"><img src="../images/llm-service/hero.png" alt="" loading="lazy" onerror="this.closest('figure').classList.add('missing')"><div class="ph"><b><span data-l="de">Bild einfügen</span><span data-l="en">Add image</span></b><span data-l="de">Titelbild</span><span data-l="en">Cover image</span><br><code>images/llm-service/hero.png</code></div></div></figure>
+  <div class="case-body">
+    <ul class="toc" aria-label="Inhalt"><li><a href="#aufgabe"><span data-l="de">Aufgabe</span><span data-l="en">Task</span></a></li><li><a href="#beitrag"><span data-l="de">Mein Beitrag</span><span data-l="en">My contribution</span></a></li><li><a href="#learnings"><span data-l="de">Was ich mitnehme</span><span data-l="en">What I learned</span></a></li></ul>
+    <article>
+<section class="chapter" id="aufgabe"><h2 data-l="de">Aufgabe</h2><h2 data-l="en">Task</h2><p data-l="de">Wir haben einen KI-Wissensservice auf Basis eines Large Language Models über den gesamten ITIL-Lebenszyklus geplant: vom Use Case mit Business Case und Risikobewertung bis zum laufenden Betrieb. Inhaltlich ging es um Modellauswahl, Kennzahlen, Skalierbarkeit, Sicherheit, DSGVO und Retrieval-Augmented Generation.</p><p data-l="en">We planned an AI knowledge service based on a large language model across the full ITIL lifecycle: from the use case with business case and risk assessment to live operation. Topics included model selection, KPIs, scalability, security, GDPR and retrieval-augmented generation.</p></section>
+<section class="chapter" id="beitrag"><h2 data-l="de">Mein Beitrag</h2><h2 data-l="en">My contribution</h2><p data-l="de">Meine Schwerpunkte waren Service Design sowie Deployment und Betrieb:</p><p data-l="en">My focus areas were service design and deployment and operations:</p><ul data-l="de"><li>Vergleich von fünf Open-Source-LLMs auf einem Hochleistungsrechner der Hochschule nach festen Kriterien, mit einer begründeten Modellempfehlung</li><li>Make-or-Buy-Entscheidung für die Nutzeroberfläche</li><li>Lokaler Prototyp mit Open WebUI, Docker und Ollama, komplett ohne Cloud und damit datenschutzfreundlich</li><li>KPIs für Qualität, Verfügbarkeit und Kosten</li><li>Release- und Change-Management-Prozess nach ITIL, Monitoring-Konzept mit Prometheus und Grafana sowie ein Rollen- und Rechtekonzept</li></ul><ul data-l="en"><li>Comparison of five open-source LLMs on the university’s high-performance cluster against fixed criteria, with a reasoned model recommendation</li><li>Make-or-buy decision for the user interface</li><li>Local prototype with Open WebUI, Docker and Ollama, fully without the cloud and therefore privacy-friendly</li><li>KPIs for quality, availability and cost</li><li>Release and change management process following ITIL, a monitoring concept with Prometheus and Grafana, and a roles and permissions concept</li></ul><figure class="fig half"><div class="media"><img src="../images/llm-service/prototype.png" alt="Der lokale Prototyp" loading="lazy" onerror="this.closest('figure').classList.add('missing')"><div class="ph"><b><span data-l="de">Bild einfügen</span><span data-l="en">Add image</span></b><span data-l="de">Der lokale Prototyp</span><span data-l="en">The local prototype</span><br><code>images/llm-service/prototype.png</code></div></div><figcaption><span data-l="de">Der lokale Prototyp</span><span data-l="en">The local prototype</span></figcaption></figure><figure class="fig half"><div class="media"><img src="../images/llm-service/model-comparison.png" alt="Vergleich der Modelle" loading="lazy" onerror="this.closest('figure').classList.add('missing')"><div class="ph"><b><span data-l="de">Bild einfügen</span><span data-l="en">Add image</span></b><span data-l="de">Vergleich der Modelle</span><span data-l="en">Model comparison</span><br><code>images/llm-service/model-comparison.png</code></div></div><figcaption><span data-l="de">Vergleich der Modelle</span><span data-l="en">Model comparison</span></figcaption></figure></section>
+<section class="chapter" id="learnings"><h2 data-l="de">Was ich mitnehme</h2><h2 data-l="en">What I learned</h2><p class="todo" data-l="de">Ergänzen: 1–2 Learnings, z. B. was der Betrieb für die Gestaltung von KI-Produkten bedeutet.</p><p class="todo" data-l="en">To add: 1–2 learnings, e.g. what operations mean for designing AI products.</p></section>
+    </article>
+  </div>
+  <div class="next"><a href="social-robots.html"><span><span data-l="de">Nächstes Projekt</span><span data-l="en">Next project</span></span><b><span data-l="de">Soziale Roboter im Kundenservice</span><span data-l="en">Social robots in customer service</span></b></a></div>
+</div>
+</main>
+<footer class="foot"><div class="wrap">© 2026 Nina Floeter</div></footer>
+<script src="../assets/main.js"></script>
+</body>
+</html>
