@@ -1,462 +1,133 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nina Floeter — Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#F6F3F7;
-    --paper:#FFFFFF;
-    --ink:#211C29;
-    --muted:#726C7C;
-    --pink:#FF3D8A;
-    --pink-tint:#FFE9F2;
-    --lav:#7C5CE0;
-    --lav-tint:#EDE7FB;
-    --line:#E5E0EA;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--bg);
-    color:var(--ink);
-    font-family:'Inter', sans-serif;
-    line-height:1.65;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3{ font-family:'Plus Jakarta Sans', sans-serif; font-weight:700; letter-spacing:-0.01em; }
-  a{ color:inherit; text-decoration:none; }
-  .spark{ color:var(--lav); font-size:0.75em; }
-  .spark.lav{ color:var(--lav); }
-
-  header{
-    position:sticky; top:0; z-index:50;
-    display:flex; justify-content:space-between; align-items:center;
-    padding:1rem 6vw;
-    background:rgba(246,243,247,0.94);
-    backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line);
-  }
-  header .logo{ font-family:'Plus Jakarta Sans', sans-serif; font-weight:700; font-size:1rem; }
-  nav ul{ list-style:none; display:flex; gap:2rem; }
-  nav a{
-    font-size:0.88rem; color:var(--muted); font-weight:500;
-    padding-bottom:0.2rem; border-bottom:2px solid transparent;
-    transition:all .2s ease;
-  }
-  nav a:hover, nav a.active{ color:var(--ink); border-bottom-color:var(--lav); }
-  @media (max-width:700px){ nav ul{ gap:1rem; } nav a{ font-size:0.76rem; } }
-
-  section{ padding:5.5rem 6vw; max-width:1080px; margin:0 auto; }
-
-  #hero{ padding-top:4.5rem; padding-bottom:3rem; }
-  .avatar-lg{
-    width:140px; height:140px; border-radius:10px;
-    background:var(--paper); border:1px solid var(--line);
-    display:flex; align-items:center; justify-content:center;
-    overflow:hidden;
-  }
-  .avatar-lg img{ width:100%; height:100%; object-fit:cover; display:block; }
-  .avatar-lg span{ font-size:0.75rem; color:var(--muted); font-weight:600; }
-  #hero .full-name{ font-size:1.6rem; font-weight:700; font-family:'Plus Jakarta Sans', sans-serif; margin-bottom:0.4rem; }
-  #hero .eyebrow{
-    display:inline-flex; align-items:center; gap:0.5rem;
-    font-size:0.85rem; color:var(--muted); font-weight:500;
-    background:var(--paper); border:1px solid var(--line);
-    padding:0.4rem 0.9rem; border-radius:6px; margin-bottom:1.6rem;
-  }
-  #hero h1{
-    font-size:clamp(2rem, 4.2vw, 3rem);
-    line-height:1.15;
-    max-width:22ch;
-    margin-bottom:1.2rem;
-  }
-  #hero h1 .pink{ color:var(--lav); }
-  #hero p.tagline{
-    font-size:1.08rem; color:var(--muted); max-width:60ch; margin-bottom:2.2rem;
-  }
-  #hero .tagline b{ color:var(--ink); font-weight:600; }
-
-  .tool-strip{
-    display:flex; gap:2.2rem; flex-wrap:wrap; align-items:center;
-    margin-top:2.6rem; padding-top:1.8rem; border-top:1px solid var(--line);
-  }
-  .tool-strip span{
-    font-family:'Plus Jakarta Sans', sans-serif; font-weight:600;
-    font-size:0.88rem; color:var(--muted);
-  }
-
-  .section-head{ margin-bottom:2.4rem; }
-  .section-head .kicker{
-    display:flex; align-items:center; gap:0.5rem;
-    font-size:0.8rem; font-weight:600; color:var(--lav); margin-bottom:0.5rem;
-    text-transform:uppercase; letter-spacing:0.04em;
-  }
-  .section-head h2{ font-size:clamp(1.5rem, 2.6vw, 2rem); }
-
-  #profile{ background:var(--paper); border-radius:10px; margin-top:1rem; margin-bottom:1rem; border:1px solid var(--line); }
-  #profile .grid-cols{ display:grid; grid-template-columns:1.3fr 1fr; gap:3rem; }
-  #profile p{ max-width:62ch; font-size:1rem; color:var(--ink); }
-  .facts{ display:flex; flex-direction:column; gap:1rem; }
-  .fact{ background:var(--bg); border-radius:10px; padding:0.9rem 1.1rem; border:1px solid var(--line); }
-  .fact .k{ display:block; font-size:0.68rem; color:var(--lav); font-weight:700; letter-spacing:0.05em; margin-bottom:0.25rem; }
-  .fact .v{ font-size:0.92rem; }
-  @media (max-width:860px){ #profile .grid-cols{ grid-template-columns:1fr; } }
-
-  .project-card{
-    background:var(--paper);
-    border-radius:8px;
-    padding:1.8rem;
-    margin-bottom:1.6rem;
-    border:1px solid var(--line);
-  }
-  .mockup{
-    border-radius:10px;
-    height:180px;
-    margin-bottom:1.4rem;
-    display:flex; align-items:center; justify-content:center;
-    position:relative;
-    overflow:hidden;
-    background:var(--bg);
-    border:1px dashed var(--line);
-  }
-  .mockup img{ width:100%; height:100%; object-fit:cover; }
-  .mockup .mockup-label{
-    font-family:'Plus Jakarta Sans', sans-serif; font-weight:600; color:var(--muted); font-size:0.9rem;
-  }
-  .mockup.accent{ border-style:solid; border-top:3px solid var(--lav); }
-
-  .project-card .card-top{ display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.8rem; margin-bottom:0.7rem; }
-  .project-card h3{ font-size:1.25rem; }
-  .project-card .status{
-    font-size:0.72rem; font-weight:600; color:var(--lav);
-    background:var(--lav-tint); padding:0.3rem 0.75rem; border-radius:6px; white-space:nowrap;
-  }
-  .project-card .desc{ color:var(--muted); max-width:72ch; margin-bottom:1.1rem; font-size:0.96rem; }
-  .tag-row{ display:flex; gap:0.5rem; flex-wrap:wrap; }
-  .tag{ font-size:0.75rem; font-weight:500; color:var(--ink); background:var(--bg); padding:0.28rem 0.7rem; border-radius:6px; border:1px solid var(--line); }
-  .placeholder-note{
-    font-size:0.8rem; color:var(--muted); font-style:italic;
-    margin-top:1.1rem; border-top:1px dashed var(--line); padding-top:0.8rem;
-  }
-
-  .pub-item{ display:flex; gap:1.2rem; padding:1.2rem 0; border-bottom:1px solid var(--line); align-items:flex-start; }
-  .pub-item:last-child{ border-bottom:none; }
-  .pub-item .pub-icon{
-    font-size:0.68rem; font-weight:700; color:var(--lav);
-    background:var(--lav-tint); padding:0.32rem 0.65rem; border-radius:6px; white-space:nowrap; margin-top:0.15rem;
-  }
-  .pub-item h4{ font-family:'Plus Jakarta Sans'; font-weight:700; font-size:1rem; margin-bottom:0.35rem; line-height:1.4; }
-  .pub-item .authors{ font-size:0.9rem; color:var(--ink); margin-bottom:0.2rem; }
-  .pub-item .venue{ color:var(--muted); font-size:0.88rem; }
-  .pub-item .status-line{ color:var(--lav); font-size:0.85rem; font-weight:600; margin-top:0.3rem; }
-
-  .skills-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:1.4rem; }
-  .skill-group{ background:var(--paper); border-radius:8px; padding:1.4rem; border:1px solid var(--line); }
-  .skill-group .k{ font-weight:700; color:var(--lav); font-size:0.85rem; margin-bottom:0.8rem; display:block; }
-  .skill-group ul{ list-style:none; }
-  .skill-group li{ padding:0.3rem 0; font-size:0.92rem; }
-
-  .skill-bars{ background:var(--paper); border-radius:8px; padding:1.6rem 1.8rem; border:1px solid var(--line); }
-  .skill-bar-row{ display:flex; align-items:center; justify-content:space-between; gap:1.2rem; padding:0.55rem 0; }
-  .skill-bar-row .label{ font-size:0.92rem; width:110px; flex-shrink:0; }
-  .skill-bar-track{ flex:1; height:6px; background:var(--bg); border-radius:6px; overflow:hidden; }
-  .skill-bar-fill{ height:100%; background:var(--lav); border-radius:6px; }
-
-  #contact{ text-align:center; padding-bottom:7rem; }
-  #contact h2{ font-size:clamp(1.7rem,3.6vw,2.4rem); max-width:20ch; margin:0 auto 1.6rem; }
-  .contact-links{ display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top:1rem; }
-  .contact-links a{
-    font-weight:600; font-size:0.92rem; background:var(--ink); color:#fff;
-    padding:0.75rem 1.5rem; border-radius:6px; transition:transform .15s ease;
-  }
-  .contact-links a:hover{ transform:translateY(-2px); }
-  .contact-links a.secondary{ background:var(--paper); color:var(--ink); border:1px solid var(--line); }
-
-  ::selection{ background:var(--lav-tint); color:var(--lav); }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nina Floeter | UX &amp; Product Design</title>
+<meta name="title-de" content="Nina Floeter | UX &amp; Product Design">
+<meta name="title-en" content="Nina Floeter | UX &amp; Product Design">
+<meta name="description" content="Portfolio von Nina Floeter, UX- und Product-Designerin.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-
-<header>
-  <div class="logo">Nina Floeter</div>
-  <nav>
-    <ul>
-      <li><a href="#hero" class="active">Home</a></li>
-      <li><a href="#profile">About</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#publications">Publications</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">Nina Floeter</a>
+  <nav class="nav" aria-label="Hauptnavigation">
+    <a href="index.html#arbeiten"><span data-l="de">Arbeiten</span><span data-l="en">Work</span></a>
+    <a class="hide-s" href="index.html#ueber-mich"><span data-l="de">Über mich</span><span data-l="en">About</span></a>
+    <a class="hide-s" href="index.html#kontakt"><span data-l="de">Kontakt</span><span data-l="en">Contact</span></a>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button type="button" data-set="de" aria-pressed="true">DE</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
   </nav>
-</header>
-
+</div></header>
 <main>
+<section class="hero"><div class="wrap">
+  <div class="frame">
+    <span class="layer">Nina Floeter, UX &amp; Product Design</span>
+    <span class="h tl"></span><span class="h tr"></span><span class="h bl"></span><span class="h br"></span>
+    <h1 data-l="de">Ich gestalte komplexe Software so, dass Menschen gut damit arbeiten können.</h1><h1 data-l="en">I design complex software so that people can actually work with it.</h1>
+    <span class="size" aria-hidden="true"></span>
+  </div>
+  <p class="intro" data-l="de">UX- und Product-Designerin mit Hintergrund in Medizininformatik und Human-Centered Computing. Bei Mercedes-Benz habe ich ein HR-Tool zur Zeitwirtschaft gestaltet, ein Designsystem aufgebaut und in meiner Masterarbeit ein <b>DesignOps-Prozessmodell</b> entwickelt.</p>
+  <p class="intro" data-l="en">UX and product designer with a background in medical informatics and human-centered computing. At Mercedes-Benz, I designed an HR time management tool, built a design system and developed a <b>DesignOps process model</b> in my master’s thesis.</p>
+  <div class="actions">
+    <a class="btn" href="#arbeiten"><span data-l="de">Arbeiten ansehen</span><span data-l="en">See my work</span></a>
+    <a class="btn ghost" href="#kontakt"><span data-l="de">Kontakt aufnehmen</span><span data-l="en">Get in touch</span></a>
+  </div>
+</div></section>
 
-  <section id="hero">
-    <h1>Nina Floeter</h1>
-    <div class="eyebrow">M.Sc. Human-Centered Computing, Hochschule Reutlingen · 2026</div>
-    <p class="tagline">My interest lies in how good interaction emerges, between people, machines, and the systems they share. I hold an M.Sc. in Human-Centered Computing from Hochschule Reutlingen, building on a B.Sc. in Medical Informatics from the University of Tübingen.</p>
-    <div class="tool-strip">
-      <span>UI/UX</span><span>Figma</span><span>Unity / C#</span><span>XR / VR</span><span>R / Python</span><span>Study Design</span>
-    </div>
-  </section>
+<section class="sec" id="arbeiten"><div class="wrap">
+  <div class="sec-head"><h2 data-l="de">Case Studies</h2><h2 data-l="en">Case studies</h2><p data-l="de">Vom Problem bis zur Lösung, mit Vorgehen und Ergebnissen.</p><p data-l="en">From problem to solution, with process and outcomes.</p></div>
+<a class="case-row" href="projects/dbz.html">
+  <div class="thumb"><svg viewBox="0 0 480 300" role="img" aria-label="Wireframe Dashboard"><rect width="480" height="300" fill="#F0F1F6"/><rect x="28" y="28" width="424" height="244" rx="8" fill="#fff" stroke="#E2E4EB"/><rect x="28" y="28" width="70" height="244" rx="8" fill="#181B2E"/><g fill="#5A5F76" opacity=".55"><rect x="42" y="52" width="40" height="6" rx="3"/><rect x="42" y="72" width="34" height="6" rx="3"/><rect x="42" y="92" width="40" height="6" rx="3"/></g><rect x="114" y="46" width="120" height="10" rx="5" fill="#181B2E"/><g fill="#F0F1F6"><rect x="114" y="72" width="190" height="80" rx="6"/><rect x="114" y="164" width="190" height="90" rx="6"/></g><g fill="#E2E4EB"><rect x="126" y="86" width="150" height="6" rx="3"/><rect x="126" y="100" width="110" height="6" rx="3"/><rect x="126" y="114" width="130" height="6" rx="3"/><rect x="126" y="180" width="160" height="6" rx="3"/><rect x="126" y="194" width="120" height="6" rx="3"/><rect x="126" y="208" width="140" height="6" rx="3"/></g><rect x="320" y="28" width="132" height="244" fill="#FCE8EF"/><rect x="320" y="28" width="132" height="244" fill="none" stroke="#D6336C"/><g fill="#D6336C"><rect x="316" y="24" width="8" height="8" fill="#fff" stroke="#D6336C"/><rect x="448" y="24" width="8" height="8" fill="#fff" stroke="#D6336C"/><rect x="316" y="268" width="8" height="8" fill="#fff" stroke="#D6336C"/><rect x="448" y="268" width="8" height="8" fill="#fff" stroke="#D6336C"/></g><g fill="#fff" stroke="#E2E4EB"><rect x="334" y="56" width="104" height="22" rx="4"/><rect x="334" y="88" width="104" height="22" rx="4"/><rect x="334" y="120" width="104" height="22" rx="4"/></g><rect x="334" y="236" width="104" height="22" rx="4" fill="#181B2E"/></svg></div>
+  <div>
+    <div><span class="pill"><span data-l="de">Enterprise</span><span data-l="en">Enterprise</span></span><span class="pill"><span data-l="de">UI/UX</span><span data-l="en">UI/UX</span></span></div>
+    <h3 data-l="de">Dashboard Zeit: ein HR-Tool neu gedacht</h3><h3 data-l="en">Dashboard Zeit: rethinking an HR time tool</h3>
+    <p data-l="de">Aus einem Teil eines gewachsenen Altsystems wurde ein eigenständiges Tool, das Mitarbeitende in ganz Deutschland nutzen.</p><p data-l="en">Part of a grown legacy system became a standalone tool used by employees across Germany.</p>
+    <span class="more"><span data-l="de">Case Study lesen</span><span data-l="en">Read case study</span></span>
+  </div>
+</a>
+<a class="case-row" href="projects/designops.html">
+  <div class="thumb"><img src="designops-theme.svg" alt=""></div>
+  <div>
+    <div><span class="pill"><span data-l="de">Masterarbeit · 1,0</span><span data-l="en">Master’s thesis · 1.0</span></span><span class="pill"><span data-l="de">Designsystem</span><span data-l="en">Design system</span></span></div>
+    <h3 data-l="de">DesignOps: ein Prozessmodell für komplexe UX-Projekte</h3><h3 data-l="en">DesignOps: a process model for complex UX projects</h3>
+    <p data-l="de">Masterarbeit bei Mercedes-Benz: Wo die Zusammenarbeit zwischen Design und Entwicklung hakt, und wie ein Prozessmodell mit Designsystem hilft. Note 1,0.</p><p data-l="en">Master’s thesis at Mercedes-Benz: where collaboration between design and engineering breaks down, and how a process model with a design system helps. Grade 1.0.</p>
+    <span class="more"><span data-l="de">Case Study lesen</span><span data-l="en">Read case study</span></span>
+  </div>
+</a>
+<a class="case-row" href="projects/cloud-console.html">
+  <div class="thumb"><svg viewBox="0 0 480 300" role="img" aria-label="Wireframe Wizard und Konfigurator"><rect width="480" height="300" fill="#F0F1F6"/><rect x="24" y="40" width="200" height="220" rx="8" fill="#fff" stroke="#E2E4EB"/><g><circle cx="52" cy="68" r="8" fill="#181B2E"/><circle cx="92" cy="68" r="8" fill="#D6336C"/><circle cx="132" cy="68" r="8" fill="#E2E4EB"/><circle cx="172" cy="68" r="8" fill="#E2E4EB"/><rect x="60" y="67" width="24" height="2" fill="#181B2E"/><rect x="100" y="67" width="24" height="2" fill="#E2E4EB"/><rect x="140" y="67" width="24" height="2" fill="#E2E4EB"/></g><g fill="#fff" stroke="#E2E4EB"><rect x="44" y="98" width="160" height="24" rx="4"/><rect x="44" y="132" width="160" height="24" rx="4"/><rect x="44" y="166" width="160" height="24" rx="4"/></g><rect x="134" y="222" width="70" height="22" rx="4" fill="#181B2E"/><text x="124" y="30" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#D6336C">A</text><rect x="256" y="40" width="200" height="220" rx="8" fill="#fff" stroke="#E2E4EB"/><g fill="#F0F1F6"><rect x="270" y="56" width="104" height="44" rx="4"/><rect x="270" y="108" width="104" height="44" rx="4"/><rect x="270" y="160" width="104" height="44" rx="4"/><rect x="270" y="212" width="104" height="34" rx="4"/></g><rect x="384" y="56" width="58" height="190" rx="4" fill="#FCE8EF" stroke="#D6336C"/><g fill="#D6336C" opacity=".6"><rect x="392" y="70" width="40" height="5" rx="2"/><rect x="392" y="84" width="30" height="5" rx="2"/><rect x="392" y="200" width="40" height="12" rx="3"/></g><text x="356" y="30" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#D6336C">B</text></svg></div>
+  <div>
+    <div><span class="pill"><span data-l="de">Konzeptprojekt</span><span data-l="en">Concept project</span></span><span class="pill wip"><span data-l="de">In Arbeit</span><span data-l="en">In progress</span></span></div>
+    <h3 data-l="de">Cloud-Konsole: einen Kubernetes-Cluster anlegen</h3><h3 data-l="en">Cloud console: creating a Kubernetes cluster</h3>
+    <p data-l="de">Konzeptprojekt: Wie bleibt eine komplexe Konfiguration für Profis schnell und für Gelegenheitsnutzende verständlich? Zwei Lösungen im Vergleich.</p><p data-l="en">Concept project: how can a complex configuration stay fast for experts and clear for occasional users? Two solutions compared.</p>
+    <span class="more"><span data-l="de">Case Study lesen</span><span data-l="en">Read case study</span></span>
+  </div>
+</a>
+</div></section>
 
-  <section id="profile">
-    <div class="section-head">
-      <div class="kicker">About</div>
-      <h2>Who I am</h2>
-    </div>
-    <div class="grid-cols">
-      <div>
-        <div class="avatar-lg" style="margin-bottom:1.4rem;">
-          <img src="Bewerbungsfoto.jpg" alt="Nina Floeter">
-        </div>
-        <p>My path began with a B.Sc. in Medical Informatics in Tübingen, a field at the intersection of technology and human needs. In my M.Sc. in Human-Centered Computing in Reutlingen, I deepened that perspective, moving from the question of what a technology can do to how people actually experience it. Whether in the VR simulation WheelCity, in my work on social robots, or in analyzing design processes at Mercedes-Benz, I keep returning to the same lens: the perspective of the people using the system.</p>
-      </div>
-      <div class="facts">
-        <div class="fact"><span class="k">GRADUATE</span><span class="v">M.Sc. Human-Centered Computing, Hochschule Reutlingen (2026)</span></div>
-        <div class="fact"><span class="k">UNDERGRADUATE</span><span class="v">B.Sc. Medical Informatics, University of Tübingen</span></div>
-        <div class="fact"><span class="k">EXPERIENCE</span><span class="v">UI/UX Design @ Mercedes-Benz Group AG — Tech4People</span></div>
-        <div class="fact"><span class="k">EXPERIENCE</span><span class="v">Data & Process Management @ Georg Thieme Verlag KG</span></div>
-      </div>
-    </div>
-  </section>
+<section class="sec" id="weitere"><div class="wrap">
+  <div class="sec-head"><h2 data-l="de">Weitere Projekte</h2><h2 data-l="en">More projects</h2><p data-l="de">Aus Studium und Forschung. Jedes Projekt hat eine eigene Seite.</p><p data-l="en">From university and research. Each project has its own page.</p></div>
+  <ul class="plist">
+<li><a href="projects/wheelcity.html"><span class="yr">2025–2026</span><span class="t"><span data-l="de">WheelCity: Barrieren im Stadtraum in VR erleben</span><span data-l="en">WheelCity: experiencing urban barriers in VR</span></span><span class="k"><span data-l="de">VR-Prototyp und Studie</span><span data-l="en">VR prototype and study</span></span><span class="ar" aria-hidden="true">›</span></a></li>
+<li><a href="projects/arominder.html"><span class="yr">M.Sc.</span><span class="t"><span data-l="de">AroMinder: ein Duftdiffusor für Menschen mit Demenz</span><span data-l="en">AroMinder: a scent diffuser for people with dementia</span></span><span class="k"><span data-l="de">Interaction Design</span><span data-l="en">Interaction design</span></span><span class="ar" aria-hidden="true">›</span></a></li>
+<li><a href="projects/llm-service.html"><span class="yr">M.Sc.</span><span class="t"><span data-l="de">Betrieb eines LLM-Dienstes nach ITIL</span><span data-l="en">Operating an LLM service with ITIL</span></span><span class="k"><span data-l="de">Service Management, KI</span><span data-l="en">Service management, AI</span></span><span class="ar" aria-hidden="true">›</span></a></li>
+<li><a href="projects/social-robots.html"><span class="yr">M.Sc.</span><span class="t"><span data-l="de">Soziale Roboter im Kundenservice</span><span data-l="en">Social robots in customer service</span></span><span class="k"><span data-l="de">Human-Robot Interaction</span><span data-l="en">Human-robot interaction</span></span><span class="ar" aria-hidden="true">›</span></a></li>
+<li><a href="projects/r-interfaces.html"><span class="yr">B.Sc. 2024</span><span class="t"><span data-l="de">Grafische Oberflächen für R in der Medizin</span><span data-l="en">Graphical interfaces for R in medicine</span></span><span class="k"><span data-l="de">Usability-Vergleich</span><span data-l="en">Usability comparison</span></span><span class="ar" aria-hidden="true">›</span></a></li>
+<li><a href="projects/anonymization.html"><span class="yr">B.Sc.</span><span class="t"><span data-l="de">Anonymisierungstool für medizinische Daten</span><span data-l="en">Anonymization tool for medical data</span></span><span class="k"><span data-l="de">Datenschutz, Python</span><span data-l="en">Data privacy, Python</span></span><span class="ar" aria-hidden="true">›</span></a></li>
+  </ul>
+</div></section>
 
-  <section id="projects">
-    <div class="section-head">
-      <div class="kicker">Projects</div>
-      <h2>Selected Work</h2>
-    </div>
+<section class="sec" id="vorgehen"><div class="wrap">
+  <div class="sec-head"><h2 data-l="de">So arbeite ich</h2><h2 data-l="en">How I work</h2><p data-l="de">Ich nutze KI-Tools bewusst in jedem Schritt, für Recherche, Varianten und Auswertung.</p><p data-l="en">I use AI tools deliberately at every step, for research, variants and analysis.</p></div>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><h3 data-l="de">Verstehen</h3><h3 data-l="en">Understand</h3><p data-l="de">Gespräche, Beobachtung und Daten, bevor ich zeichne. Zum Beispiel die Ist-Analyse in meiner Masterarbeit.</p><p data-l="en">Conversations, observation and data before I draw anything. For example the as-is analysis in my master’s thesis.</p></div>
+    <div class="step"><span class="n">2</span><h3 data-l="de">Entwerfen</h3><h3 data-l="en">Design</h3><p data-l="de">Mehrere Varianten in Figma, auf Basis des Designsystems und abgestimmt mit Entwicklung.</p><p data-l="en">Several variants in Figma, based on the design system and aligned with engineering.</p></div>
+    <div class="step"><span class="n">3</span><h3 data-l="de">Testen</h3><h3 data-l="en">Test</h3><p data-l="de">Prototypen mit echten Nutzenden, Hypothesen prüfen, nachbessern. Wie in der WheelCity-Studie.</p><p data-l="en">Prototypes with real users, testing hypotheses, iterating. As in the WheelCity study.</p></div>
+    <div class="step"><span class="n">4</span><h3 data-l="de">Systematisieren</h3><h3 data-l="en">Systematise</h3><p data-l="de">Gute Lösungen als Muster ins Designsystem zurückgeben, damit das Team sie wiederverwenden kann.</p><p data-l="en">Turning good solutions into patterns for the design system so the team can reuse them.</p></div>
+  </div>
+</div></section>
 
-    <div class="project-card">
-      <div class="mockup">
-        <img src="designops-theme.svg" alt="Abstract illustration of geometric shapes symbolizing design systems">
-      </div>
-      <div class="card-top">
-        <h3>DesignOps Process Model</h3>
-        <span class="status">Master's Thesis · Completed 2026 · Grade 1.0</span>
-      </div>
-      <p class="desc">Development of a DesignOps process model at Mercedes-Benz, following a Design Science Research approach embedded in a Human-Centered Design cycle. Grounded in a systematic literature review and a mixed-methods as-is analysis (participant observation, stakeholder survey, Figma artifact analysis, Jira ticket analysis), including BPMN 2.0 modeling of the HR-Designer-Developer workflow, a requirements catalog (GQM, MoSCoW), and a set of KPIs to evaluate the process. Practical implementation within the Time Management team.</p>
-      <div class="tag-row">
-        <span class="tag">Design System</span>
-        <span class="tag">BPMN / As-Is Analysis</span>
-        <span class="tag">Requirements & KPIs</span>
-        <span class="tag">Mercedes-Benz Tech4People</span>
-      </div>
+<section class="sec" id="ueber-mich"><div class="wrap">
+  <div class="sec-head"><h2 data-l="de">Über mich</h2><h2 data-l="en">About me</h2></div>
+  <div class="about">
+    <div class="photo"><img src="Bewerbungsfoto.jpg" alt="Nina Floeter"></div>
+    <div class="txt">
+      <p data-l="de">Mich interessiert, wie gute Interaktion zwischen Menschen und Technik entsteht. Im Bachelor Medizininformatik habe ich gelernt, wie Systeme gebaut werden. Im Master Human-Centered Computing ging es um die Frage, wie Menschen sie erleben.</p><p data-l="en">I’m interested in how good interaction between people and technology comes about. My bachelor’s in medical informatics taught me how systems are built. My master’s in human-centered computing was about how people experience them.</p>
+      <p data-l="de">Seit 2025 gestalte ich bei Mercedes-Benz Software für HR-Prozesse, die Mitarbeitende in ganz Deutschland täglich nutzen. Am liebsten arbeite ich da, wo Systeme komplex sind und trotzdem einfach wirken sollen.</p><p data-l="en">Since 2025 I’ve been designing software for HR processes at Mercedes-Benz that employees across Germany use every day. I like working where systems are complex but should still feel simple.</p>
+      <ul class="cv">
+        <li><span class="when"><span data-l="de">2025 bis heute</span><span data-l="en">2025 to today</span></span><span class="what"><b>Mercedes-Benz Group AG, Tech4People</b><span data-l="de">UI/UX-Werkstudentin, Praxissemester und Masterarbeit</span><span data-l="en">UI/UX working student, internship and master’s thesis</span></span></li>
+        <li><span class="when"><span data-l="de">vor 2025</span><span data-l="en">before 2025</span></span><span class="what"><b>Georg Thieme Verlag KG</b><span data-l="de">Werkstudentin Daten- und Prozessmanagement</span><span data-l="en">Working student, data and process management</span></span></li>
+        <li><span class="when">2024–2026</span><span class="what"><b><span data-l="de">M.Sc. Human-Centered Computing</span><span data-l="en">M.Sc. Human-Centered Computing</span></b><span data-l="de">Hochschule Reutlingen, Note der Masterarbeit 1,0</span><span data-l="en">Reutlingen University, thesis grade 1.0</span></span></li>
+        <li><span class="when">2021–2024</span><span class="what"><b><span data-l="de">B.Sc. Medizininformatik</span><span data-l="en">B.Sc. Medical Informatics</span></b><span data-l="de">Universität Tübingen</span><span data-l="en">University of Tübingen</span></span></li>
+        <li><span class="when">2026</span><span class="what"><b><span data-l="de">Paper, Poster und Vortrag</span><span data-l="en">Paper, poster and talk</span></b><span data-l="de">WheelCity auf der Informatics Inside, Hochschule Reutlingen</span><span data-l="en">WheelCity at Informatics Inside, Reutlingen University</span></span></li>
+      </ul>
     </div>
+  </div>
+</div></section>
 
-    <div class="project-card">
-      <div class="mockup" style="background:#1A1226; border:none; height:220px;">
-        <iframe width="100%" height="100%" style="aspect-ratio:16/9;" src="https://www.youtube.com/embed/7011vw6Fk78" title="WheelCity VR Wheelchair Simulation Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-      </div>
-      <div class="card-top">
-        <h3>WheelCity — Sensitizing Planners through VR</h3>
-        <span class="status">Advanced Research Project · Prototype &amp; Study</span>
-      </div>
-      <p class="desc">VR simulation of urban accessibility barriers, built in Unity/XR for the Pico HMD, recreating everyday obstacles wheelchair users face in urban environments. I extended it with a task-based parcours and evaluated it with architects and urban planners, to sensitize this target group to the lived reality of wheelchair users. Methodology: between-subjects design (N=13), questionnaire instruments IPQ, IRI, PTDS, statistical analysis using paired t-tests and Cronbach's alpha.</p>
-      <div class="tag-row">
-        <span class="tag">Unity / C# / XR</span>
-        <span class="tag">Accessibility</span>
-        <span class="tag">Study Design &amp; Execution</span>
-        <span class="tag">IPQ · IRI · PTDS</span>
-      </div>
-      <p class="placeholder-note">Presented as a paper, poster, and talk at Informatics Inside, an internal conference at Hochschule Reutlingen (2026). See "Publications" below.</p>
-    </div>
+<section class="sec" id="skills"><div class="wrap">
+  <div class="sec-head"><h2 data-l="de">Was ich mitbringe</h2><h2 data-l="en">What I bring</h2></div>
+  <div class="skills">
+    <div><h3 data-l="de">Research</h3><h3 data-l="en">Research</h3><p data-l="de">Nutzerbefragungen, Beobachtung, Workshops, Studiendesign, Usability-Vergleiche, systematische Literaturreviews, thematische Analyse, Statistik</p><p data-l="en">User surveys, observation, workshops, study design, usability comparisons, systematic literature reviews, thematic analysis, statistics</p></div>
+    <div><h3 data-l="de">Design</h3><h3 data-l="en">Design</h3><p data-l="de">Figma, Designsysteme, Wireframes und Prototypen, Interaction Design, Barrierefreiheit (WCAG), DesignOps, BPMN 2.0</p><p data-l="en">Figma, design systems, wireframes and prototypes, interaction design, accessibility (WCAG), DesignOps, BPMN 2.0</p></div>
+    <div><h3 data-l="de">Technik</h3><h3 data-l="en">Tech</h3><p data-l="de">HTML, CSS, Python, Java, R, C#, Unity, Git, Jira, KI-Tools im Designprozess</p><p data-l="en">HTML, CSS, Python, Java, R, C#, Unity, Git, Jira, AI tools in the design process</p></div>
+  </div>
+</div></section>
 
-    <div class="project-card">
-      <div class="mockup" style="background:#1A1226; border:none; height:220px;">
-        <iframe width="100%" height="100%" style="aspect-ratio:16/9;" src="https://www.youtube.com/embed/00NJnhlJom8" title="AroMinder Prototype Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-      </div>
-      <div class="card-top">
-        <h3>AroMinder — Scent Diffuser Concept</h3>
-        <span class="status">Course Project · Interactive Systems</span>
-      </div>
-      <p class="desc">Concept for a scent diffuser to support people in early-stage dementia, developed in the Interactive Systems module together with a fellow student. Own role: research, concept, prototype, and project website.</p>
-      <div class="tag-row">
-        <span class="tag">Interaction Design</span>
-        <span class="tag">Prototyping</span>
-        <span class="tag">Assistive Technology</span>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="mockup">
-        <span class="mockup-label">Social Robots</span>
-      </div>
-      <div class="card-top">
-        <h3>Social Robots in Customer Service</h3>
-        <span class="status">Individual Term Paper · Cognitive Systems</span>
-      </div>
-      <p class="desc">Systematic literature review (Web of Science, IEEE Xplore, ACM Digital Library) on the use of social robots in customer service as a response to labor shortages. Two research questions were examined: which factors influence customer experience when interacting with social robots, and what challenges exist in implementing empathy and social competence. Concepts covered include emotion recognition, anthropomorphism, the uncanny valley, the CASA paradigm, and cultural differences in technology acceptance.</p>
-      <div class="tag-row">
-        <span class="tag">Human-Robot Interaction</span>
-        <span class="tag">Emotion Recognition</span>
-        <span class="tag">Cognitive Systems</span>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="mockup">
-        <span class="mockup-label">LLM Service Operations</span>
-      </div>
-      <div class="card-top">
-        <h3>ITIL-Based Operation of an LLM Service</h3>
-        <span class="status">Group Coursework · M.Sc.</span>
-      </div>
-      <p class="desc">Group project conceiving the ITIL V3-based operation of a large language model service, together with three fellow students. Covered comparative model evaluation, definition of KPIs, and considerations around scalability, security, and GDPR compliance, alongside a deeper look at retrieval-augmented generation and the strengths and limitations of LLMs.</p>
-      <div class="tag-row">
-        <span class="tag">LLM Operations</span>
-        <span class="tag">ITIL V3</span>
-        <span class="tag">RAG</span>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="mockup">
-        <span class="mockup-label">HR Tool Redesign</span>
-      </div>
-      <div class="card-top">
-        <h3>From Tool Component to Standalone Product</h3>
-        <span class="status">Working Student & Practical Semester · Mercedes-Benz</span>
-      </div>
-      <p class="desc">UI/UX modernization of an HR time-management tool: a tool that had previously been part of an older, larger system was independently conceived and designed by me as a new, standalone tool, with sole design responsibility from concept to final implementation.</p>
-      <div class="tag-row">
-        <span class="tag">UI/UX Design</span>
-        <span class="tag">Product Ownership</span>
-        <span class="tag">Figma</span>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="mockup">
-        <span class="mockup-label">Process Management</span>
-      </div>
-      <div class="card-top">
-        <h3>Data & Process Management in Publishing</h3>
-        <span class="status">Working Student · Georg Thieme Verlag KG</span>
-      </div>
-      <p class="desc">First working-student position in data and process management, focused on processes around the publishing workflow. Laid the foundation for a later understanding of structured processes that carried into the DesignOps work at Mercedes-Benz.</p>
-      <div class="tag-row">
-        <span class="tag">Process Management</span>
-        <span class="tag">Data Management</span>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="mockup">
-        <span class="mockup-label">Bachelor's Thesis</span>
-      </div>
-      <div class="card-top">
-        <h3>Graphical User Interfaces for R in Medical Applications</h3>
-        <span class="status">Bachelor's Thesis · Medical Informatics</span>
-      </div>
-      <p class="desc">Comparative analysis of four R-based statistical tools (RStudio, R Commander, Jamovi, Deducer/JGR) for medical applications, based on custom criteria for functionality, usability, visualization, and system reliability. Testing included verifying individual functions across all four tools. Recommendation: RStudio for biometrics experts, Jamovi for physicians and medical students as occasional users.</p>
-      <div class="tag-row">
-        <span class="tag">R</span>
-        <span class="tag">Usability Comparison</span>
-        <span class="tag">Medical Informatics</span>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="mockup">
-        <span class="mockup-label">Data Privacy Tool</span>
-      </div>
-      <div class="card-top">
-        <h3>Anonymization Tool for Medical Datasets</h3>
-        <span class="status">Student Project · Bachelor's</span>
-      </div>
-      <p class="desc">Team project (Scrum) to develop a tool that calculates, based on datasets, which fields need to be anonymized, using a k-anonymity-based privacy factor to assess re-identification risk.</p>
-      <div class="tag-row">
-        <span class="tag">Data Privacy</span>
-        <span class="tag">k-Anonymity</span>
-        <span class="tag">Scrum</span>
-      </div>
-    </div>
-  </section>
-
-  <section id="publications">
-    <div class="section-head">
-      <div class="kicker">Publications</div>
-      <h2>Publications</h2>
-    </div>
-
-    <div class="pub-item">
-      <span class="pub-icon">PAPER</span>
-      <div>
-        <h4>Sensitization to the Lived Reality of Wheelchair Users through Active Task Completion in VR</h4>
-        <p class="authors">Nina Floeter</p>
-        <p class="venue">Informatics Inside (internal conference, Hochschule Reutlingen), 2026</p>
-        <p class="status-line">Presented as paper, poster, and talk</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="skills">
-    <div class="section-head">
-      <div class="kicker">Skills</div>
-      <h2>Methods &amp; Skills</h2>
-    </div>
-
-    <div class="skills-grid">
-      <div class="skill-group">
-        <span class="k">Programming &amp; Development</span>
-        <ul><li>Java</li><li>Python</li><li>R</li><li>C#</li><li>HTML, CSS</li></ul>
-      </div>
-      <div class="skill-group">
-        <span class="k">Tools</span>
-        <ul><li>Git</li><li>Figma</li><li>Unity</li><li>Jira</li><li>WordPress</li><li>Canva</li><li>MS Office</li></ul>
-      </div>
-      <div class="skill-group">
-        <span class="k">Research Methodology</span>
-        <ul><li>Study Design (Between-Subjects)</li><li>Systematic Literature Review (PRISMA)</li><li>Mixed-Methods (Surveys, Participant Observation, Artifact Analysis)</li><li>Statistics (incl. Biometry coursework)</li><li>IPQ, IRI, PTDS</li></ul>
-      </div>
-      <div class="skill-group">
-        <span class="k">Process &amp; Modeling</span>
-        <ul><li>BPMN 2.0</li><li>DesignOps / As-Is Analysis</li><li>Design Science Research &amp; Human-Centered Design</li><li>GQM &amp; MoSCoW (Requirements)</li><li>Scrum / Kanban</li></ul>
-      </div>
-      <div class="skill-group">
-        <span class="k">Design &amp; Research</span>
-        <ul><li>UI/UX Design</li><li>Prototyping</li></ul>
-      </div>
-      <div class="skill-group">
-        <span class="k">Academic Writing</span>
-        <ul><li>LaTeX (ACM format)</li><li>Scientific Writing</li><li>Conference Poster &amp; Talk Preparation</li></ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="section-head" style="justify-content:center;">
-      <div class="kicker" style="justify-content:center;">Contact</div>
-    </div>
-    <div class="contact-links">
-      <a href="mailto:nina.floeter@web.de">Send Email</a>
-      <a href="https://www.linkedin.com/in/nina-floeter-58b6b7316/" class="secondary">LinkedIn</a>
-    </div>
-  </section>
-
+<section class="contact" id="kontakt"><div class="wrap">
+  <h2 data-l="de">Ich freue mich auf eine Nachricht.</h2><h2 data-l="en">I’d love to hear from you.</h2>
+  <div class="actions">
+    <a class="btn" href="mailto:nina.floeter@web.de"><span data-l="de">E-Mail schreiben</span><span data-l="en">Send an email</span></a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/nina-floeter-58b6b7316/">LinkedIn</a>
+  </div>
+</div></section>
 </main>
-
-<script>
-  const navLinks = document.querySelectorAll('header nav a');
-  const sections = document.querySelectorAll('main section');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if(entry.isIntersecting){
-        navLinks.forEach(l => l.classList.remove('active'));
-        const link = document.querySelector(`header nav a[href="#${entry.target.id}"]`);
-        if(link) link.classList.add('active');
-      }
-    });
-  }, { threshold: 0.4 });
-  sections.forEach(sec => observer.observe(sec));
-</script>
-
+<footer class="foot"><div class="wrap">© 2026 Nina Floeter</div></footer>
+<script src="assets/main.js"></script>
 </body>
 </html>
