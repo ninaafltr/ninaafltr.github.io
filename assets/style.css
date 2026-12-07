@@ -182,12 +182,12 @@ html[lang="en"] [data-l="de"]{display:none!important}
 
 /* Über mich: Stärken */
 .about .txt .traits-h{font-size:20px;font-weight:600;margin:36px 0 16px}
-.traits{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.traits > div{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.traits{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px;margin-top:28px}
+.traits > div{border-top:2px solid var(--ink);padding-top:12px}
 .traits h4{font-size:16.5px;font-weight:600;margin-bottom:6px}
 .traits p{font-size:15.5px;color:var(--slate);margin:0!important}
 .about .txt p.aside{color:var(--slate);font-size:15.5px;margin-top:18px}
-.about .txt .cv{margin-top:0}
+.about .txt .cv{margin-top:32px}
 @media (max-width:640px){.traits{grid-template-columns:1fr}}
 
 /* Schwerpunkte im Hero */
