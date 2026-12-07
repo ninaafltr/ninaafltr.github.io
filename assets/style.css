@@ -179,3 +179,17 @@ html[lang="en"] [data-l="de"]{display:none!important}
 .next span{color:var(--slate);font-size:15px}
 .next b{display:block;font-size:clamp(24px,3.4vw,36px);font-weight:600;letter-spacing:-0.015em;margin-top:4px}
 .next a:hover b{color:var(--mark)}
+
+/* Über mich: Stärken */
+.about .txt .traits-h{font-size:20px;font-weight:600;margin:36px 0 16px}
+.traits{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.traits > div{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.traits h4{font-size:16.5px;font-weight:600;margin-bottom:6px}
+.traits p{font-size:15.5px;color:var(--slate);margin:0!important}
+.about .txt p.aside{color:var(--slate);font-size:15.5px;margin-top:18px}
+.about .txt .cv{margin-top:0}
+@media (max-width:640px){.traits{grid-template-columns:1fr}}
+
+/* Schwerpunkte im Hero */
+.focus{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;max-width:720px}
+.focus li{font-size:14px;font-weight:500;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
